@@ -5,7 +5,7 @@ type ButtonProps = {
     onClick?: () => void;
     children: React.ReactNode;
     type?: 'button' | 'submit';
-    variant?: 'primary' | 'secondary' | 'ghost' | 'link';
+    variant?: 'primary' | 'secondary' | 'link';
     isLoading?: boolean;
 }
 
@@ -22,7 +22,6 @@ export default function Button({
     const variants = {
         primary: 'bg-blue-600 text-white hover:bg-blue-700',
         secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300',
-        ghost: 'bg-transparent text-gray-800 hover:bg-gray-300',
         link: 'bg-transparent text-gray-800 hover:bg-gray-300',
     }
 

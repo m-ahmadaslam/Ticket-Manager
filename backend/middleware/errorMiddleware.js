@@ -1,4 +1,4 @@
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, res) => {
     console.error(err.stack);
 
     const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
@@ -10,3 +10,4 @@ const errorHandler = (err, req, res, next) => {
 };
 
 module.exports = errorHandler;
+

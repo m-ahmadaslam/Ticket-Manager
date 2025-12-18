@@ -1,12 +1,13 @@
 const express = require('express');
 const dotenv = require('dotenv');
-dotenv.config(); // Load env vars before anything else
+dotenv.config();
 
 const db = require('./models');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 
+// routes and jobs
 const authRoutes = require('./routes/authRoutes');
 const ticketRoutes = require('./routes/ticketroutes');
 const organizationRoutes = require('./routes/organizationRoutes');
@@ -18,11 +19,12 @@ const logger = require('./middleware/loggerMiddleware');
 
 const cors = require('cors');
 
-// dotenv.config(); // Removed from here
+
 
 app.use(cors());
 app.use(express.json());
-app.use(logger);
+app.use(logger); // custom tool to print every request to the console
+
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tickets', ticketRoutes);

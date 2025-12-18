@@ -23,7 +23,7 @@ export default function InviteUserDrawer({ isOpen, onClose, onUserInvited }: Inv
         setError('');
 
         try {
-            // Get organization ID from localStorage
+            
             const userStr = localStorage.getItem('user');
             if (!userStr) {
                 setError('Please login again');
@@ -38,10 +38,8 @@ export default function InviteUserDrawer({ isOpen, onClose, onUserInvited }: Inv
 
             const orgId = user.organizations[0].id;
 
-            // Send invite request
             await API.post(`/organizations/${orgId}/invite`, { email });
 
-            // Reset form and close
             setEmail('');
             onUserInvited();
             onClose();

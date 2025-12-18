@@ -9,6 +9,7 @@ import Card from '@/components/ui/Card';
 
 
 export default function AcceptInvite() {
+    
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -17,6 +18,7 @@ export default function AcceptInvite() {
         password: '',
         confirmPassword: ''
     });
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
@@ -63,7 +65,7 @@ export default function AcceptInvite() {
                 organizationId: orgId
             });
 
-            // Auto-login
+            
             const { token: authToken, user } = response.data;
             localStorage.setItem('token', authToken);
             localStorage.setItem('user', JSON.stringify(user));

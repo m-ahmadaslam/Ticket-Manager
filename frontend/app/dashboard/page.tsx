@@ -18,6 +18,7 @@ interface Ticket {
 }
 
 export default function Dashboard() {
+
     const router = useRouter()
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [loading, setLoading] = useState(true)
@@ -31,12 +32,14 @@ export default function Dashboard() {
         try {
             const response = await API.get('/tickets')
             setTickets(response.data)
+            
         } catch (err: any) {
             if (err.response?.status === 401) {
-                // Token expired or invalid
+
                 localStorage.removeItem('token');
                 localStorage.removeItem('user');
                 router.push('/login');
+
             } else {
                 console.error(err);
                 setError('Failed to load tickets');
@@ -53,7 +56,7 @@ export default function Dashboard() {
                     return;
                 }
 
-                // Get user role from localStorage
+               
                 const userStr = localStorage.getItem('user');
                 if (userStr) {
                     const user = JSON.parse(userStr);
@@ -73,12 +76,12 @@ export default function Dashboard() {
     };
 
     const handleUserInvited = () => {
-        // Show success message or refresh data if needed
+        
         alert('Invitation sent successfully!');
     };
 
     const handleTicketClick = (ticketId: number) => {
-        // Navigate to ticket detail page
+        
         router.push(`/tickets/${ticketId}`);
     };
 
@@ -97,7 +100,7 @@ export default function Dashboard() {
                         <p className="text-gray-500">Manage your tasks and team</p>
                     </div>
 
-                    {/* Action buttons - only show for admin */}
+                   
                     <div className="flex gap-3">
                         {userRole === 'admin' && (
                             <>
@@ -122,7 +125,7 @@ export default function Dashboard() {
                     </div>
                 )}
 
-                {/* Tickets Grid */}
+                
                 <div className="max-w-6xl mx-auto grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {tickets.length === 0 ? (
                         <p className="text-gray-500 col-span-3 text-center py-10">
@@ -148,13 +151,14 @@ export default function Dashboard() {
                                 </div>
                                 <h3 className="font-bold text-lg text-gray-800 mb-2">{ticket.title}</h3>
                                 <p className="text-sm text-gray-500 mb-4">Priority: {ticket.priority}</p>
+
                             </div>
                         ))
                     )}
                 </div>
             </div>
 
-            {/* Drawers */}
+            
             <CreateTicketDrawer
                 isOpen={isDrawerOpen}
                 onClose={() => setIsDrawerOpen(false)}

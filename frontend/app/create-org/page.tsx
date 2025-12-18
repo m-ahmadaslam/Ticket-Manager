@@ -24,12 +24,12 @@ export default function CreateOrg() {
             const orgResponse = await API.post('/organizations', { name });
             const newOrg = orgResponse.data.organization;
 
-            // Update user data in localStorage with the new organization
+            // Update user data in local storage with new organization
             const userStr = localStorage.getItem('user');
             if (userStr) {
                 const user = JSON.parse(userStr);
                 user.organizations = [newOrg];
-                localStorage.setItem('user', JSON.stringify(user));
+                localStorage.setItem('user', JSON.stringify(user))
             }
 
             router.push('/dashboard');

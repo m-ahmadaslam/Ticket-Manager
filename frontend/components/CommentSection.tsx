@@ -28,7 +28,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
     const [editingId, setEditingId] = useState<number | null>(null);
     const [editContent, setEditContent] = useState('');
 
-    // Post a new comment
+   
     const handlePostComment = async () => {
         if (!newComment.trim()) return;
 
@@ -36,7 +36,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
         try {
             await API.post(`/tickets/${ticketId}/comments`, { content: newComment });
             setNewComment('');
-            onCommentAdded(); // Refresh comments
+            onCommentAdded(); 
         } catch (err) {
             alert('Failed to post comment');
         } finally {
@@ -44,30 +44,30 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
         }
     };
 
-    // Delete a comment
+   
     const handleDelete = async (commentId: number) => {
         if (!confirm('Delete this comment?')) return;
 
         try {
             await API.delete(`/comments/${commentId}`);
-            onCommentAdded(); // Refresh comments
+            onCommentAdded();
         } catch (err) {
             alert('Failed to delete comment');
         }
     };
 
-    // Start editing a comment
+    
     const startEdit = (comment: Comment) => {
         setEditingId(comment.id);
         setEditContent(comment.content);
     };
 
-    // Save edited comment
+   
     const saveEdit = async (commentId: number) => {
         try {
             await API.put(`/comments/${commentId}`, { content: editContent });
             setEditingId(null);
-            onCommentAdded(); // Refresh comments
+            onCommentAdded(); 
         } catch (err) {
             alert('Failed to update comment');
         }
@@ -77,7 +77,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
     const handleLike = async (commentId: number) => {
         try {
             await API.post(`/comments/${commentId}/like`);
-            onCommentAdded(); // Refresh to show updated likes
+            onCommentAdded(); 
         } catch (err) {
             alert('Failed to like comment');
         }
@@ -105,14 +105,14 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                 </button>
             </div>
 
-            {/* Comments List */}
+          
             <div className="space-y-4">
                 {comments.length === 0 ? (
                     <p className="text-gray-500 text-center py-4">No comments yet</p>
                 ) : (
                     comments.map((comment) => (
                         <div key={comment.id} className="bg-gray-50 p-4 rounded border border-gray-200">
-                            {/* User Info */}
+                           
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
                                     {comment.user.name.charAt(0).toUpperCase()}
@@ -125,7 +125,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                                 </div>
                             </div>
 
-                            {/* Comment Content */}
+                            
                             {editingId === comment.id ? (
                                 <div>
                                     <textarea
@@ -153,7 +153,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                                 <p className="text-gray-700 mb-3">{comment.content}</p>
                             )}
 
-                            {/* Actions */}
+                          
                             <div className="flex items-center gap-4 text-sm">
                                 <button
                                     onClick={() => handleLike(comment.id)}
@@ -162,7 +162,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                                     👍 {comment.likes || 0}
                                 </button>
 
-                                {/* Only show edit/delete for comment owner */}
+                               
                                 {comment.userId === currentUserId && editingId !== comment.id && (
                                     <>
                                         <button

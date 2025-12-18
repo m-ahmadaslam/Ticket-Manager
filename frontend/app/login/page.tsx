@@ -50,9 +50,9 @@ export default function Login() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 ">
             <Card>
-                <form onSubmit={handleLogin} className="space-y-4 w-80">
+                <form onSubmit={handleLogin} className="space-y-4 w-100">
                     <h2 className="text-xl font-semibold text-center">
                         Login
                     </h2>

@@ -26,7 +26,7 @@ export default function TicketHeader({
 }: TicketHeaderProps) {
     return (
         <div className="flex justify-between items-start mb-6">
-            {/* Status and Priority Badges */}
+           
             <div className="flex gap-2">
                 <span className={`px-3 py-1 rounded text-sm font-semibold
                     ${ticket.status === 'open' ? 'bg-green-100 text-green-800' :
@@ -42,7 +42,7 @@ export default function TicketHeader({
                 </span>
             </div>
 
-            {/* Action Buttons - Admin Only */}
+            
             {userRole === 'admin' && (
                 <div className="flex gap-2">
                     {!isEditing ? (

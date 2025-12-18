@@ -10,3 +10,5 @@ router.post('/:id/invite/', authMiddleware, roleMiddleware('admin'), organizatio
 router.get('/:id/members', authMiddleware, organizationController.getOrganizationMembers);
 
 module.exports = router;    
+
+

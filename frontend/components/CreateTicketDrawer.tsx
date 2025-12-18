@@ -120,6 +120,7 @@ export default function CreateTicketDrawer({ isOpen, onClose, onTicketCreated }:
                 <InputGroup
                     label="Deadline"
                     type="date"
+                    min={new Date().toISOString().split('T')[0]}
                     value={newTicket.deadline}
                     onChange={(e) => setNewTicket({ ...newTicket, deadline: e.target.value })}
                 />

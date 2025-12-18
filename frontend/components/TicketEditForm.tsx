@@ -52,18 +52,10 @@ export default function TicketEditForm({ ticket, onSave, onCancel }: TicketEditF
         const updatedTicket = {
             ...editedTicket,
             assignedUsers: assignedTo
-                ? [{ id: parseInt(assignedTo), name: '', email: '' }] // Mock object for UI update, backend will handle ID
+                ? [{ id: parseInt(assignedTo), name: '', email: '' }] 
                 : []
         };
-        // We need to pass the assignedTo ID separately or ensure the parent handles it.
-        // The parent calls API.put which sends the whole object.
-        // We should probably just pass the ID in a way the parent expects, or update the parent.
-        // But for now, let's update the ticket object to include what we need.
-        // Actually, the backend `updateTicket` looks for `assignedTo` in the body.
-        // So we should add `assignedTo` property to the object we pass to onSave.
-        // But `Ticket` interface doesn't have `assignedTo`.
-        // We can cast it or extend the interface.
-
+       
         onSave({
             ...updatedTicket,
             // @ts-ignore

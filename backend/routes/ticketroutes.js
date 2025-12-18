@@ -3,7 +3,6 @@ const router = express.Router();
 
 const ticketController = require('../controllers/ticketcontroller');
 
-
 const authMiddleware = require('../middleware/jwtmiddleware');
 const roleMiddleware = require('../middleware/rolemiddleware');
 
@@ -16,3 +15,4 @@ router.delete('/:id', authMiddleware, roleMiddleware('admin'), ticketController.
 
 
 module.exports = router;
+
