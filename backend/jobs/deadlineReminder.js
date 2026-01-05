@@ -3,12 +3,10 @@ const { Ticket, User } = require('../models')
 const notificationService = require('../services/notificationService')
 const { Op } = require('sequelize')
 
-
 const startDeadlineJob = () => {
 
     cron.schedule('0 9 * * *', async () => {
         console.log(' Running Deadline Reminder Job...')
-
 
         const tomorrow = new Date()
         tomorrow.setDate(tomorrow.getDate() + 1);

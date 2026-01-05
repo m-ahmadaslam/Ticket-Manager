@@ -22,7 +22,6 @@ export default function Navbar() {
         }
     }, []);
 
-    
     useEffect(() => {
         if (!user) return;
 
@@ -71,7 +70,6 @@ export default function Navbar() {
 
     if (!user) return null;
 
-    // Get organization name if it exists
     const orgName = user.organizations && user.organizations.length > 0
         ? user.organizations[0].name
         : null;
@@ -146,8 +144,7 @@ export default function Navbar() {
                             </div>
                         )}
                     </div>
-
-                    
+               
                     <button
                         onClick={handleLogout}
                         className="text-sm text-gray-600 hover:text-red-600 font-medium transition-colors"

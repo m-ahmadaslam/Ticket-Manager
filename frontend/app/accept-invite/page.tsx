@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import API from '@/services/api';
-import InputGroup from '@/components/ui/inputgroup';
-import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
+import InputGroup from '@/components/ui/inputGroup';
+import Button from '@/components/ui/button';
+import Card from '@/components/ui/card';
 
 
 export default function AcceptInvite() {
@@ -37,7 +37,6 @@ export default function AcceptInvite() {
         e.preventDefault();
         setError('');
 
-        // Validation
         if (!formData.name || !formData.password) {
             setError('Please fill all fields');
             return;
@@ -56,7 +55,7 @@ export default function AcceptInvite() {
         setLoading(true);
 
         try {
-            // Register the user as coworker
+            
             const response = await API.post('/auth/register', {
                 name: formData.name,
                 email: email,
@@ -65,12 +64,10 @@ export default function AcceptInvite() {
                 organizationId: orgId
             });
 
-            
             const { token: authToken, user } = response.data;
             localStorage.setItem('token', authToken);
             localStorage.setItem('user', JSON.stringify(user));
 
-            // Redirect to dashboard
             alert(`Welcome to ${orgName}! You've been added as a coworker.`);
             router.push('/dashboard');
 

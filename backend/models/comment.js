@@ -4,31 +4,26 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Comment extends Model {
     static associate(models) {
-      // Comment belongs to Ticket
+      
       Comment.belongsTo(models.Ticket, {
         foreignKey: 'ticketId',
         as: 'ticket'
       });
 
-      // Comment belongs to User (author)
       Comment.belongsTo(models.User, {
         foreignKey: 'userId',
         as: 'author'
       });
 
-      // Self-referential relationship for replies (nested comments)
-      // A comment can have a parent comment (if it's a reply)
       Comment.belongsTo(models.Comment, {
         foreignKey: 'parentCommentId',
         as: 'parentComment'
       });
 
-      // A comment can have many replies (child comments)
       Comment.hasMany(models.Comment, {
         foreignKey: 'parentCommentId',
         as: 'replies'
       });
-
     }
   }
 
@@ -38,7 +33,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       validate: {
         notEmpty: true,
-        len: [1, 5000] // Max 5000 characters for a comment
+        len: [1, 5000] 
       }
     },
     likes: {
@@ -52,7 +47,7 @@ module.exports = (sequelize, DataTypes) => {
         model: 'Tickets',
         key: 'id'
       },
-      onDelete: 'CASCADE' // Delete comment when ticket is deleted
+      onDelete: 'CASCADE' 
     },
     userId: {
       type: DataTypes.INTEGER,
@@ -61,16 +56,16 @@ module.exports = (sequelize, DataTypes) => {
         model: 'Users',
         key: 'id'
       },
-      onDelete: 'CASCADE' // Delete comment when user is deleted
+      onDelete: 'CASCADE'
     },
     parentCommentId: {
       type: DataTypes.INTEGER,
-      allowNull: true, // NULL means it's a top-level comment, not a reply
+      allowNull: true, 
       references: {
         model: 'Comments',
         key: 'id'
       },
-      onDelete: 'CASCADE' // Delete reply when parent comment is deleted
+      onDelete: 'CASCADE' 
     },
     isEdited: {
       type: DataTypes.BOOLEAN,

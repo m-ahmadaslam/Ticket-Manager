@@ -28,7 +28,6 @@ export default function Drawer({ isOpen, onClose, title, children }: DrawerProps
                 className="fixed inset-0 bg-black/50 transition-opacity"
                 onClick={onClose}
             />
-
            
             <div className="relative w-full max-w-md bg-white h-full shadow-xl p-6 overflow-y-auto animate-in slide-in-from-right duration-300">
                 <div className="flex justify-between items-center mb-6">

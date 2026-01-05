@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import API from '@/services/api';
 
-import Card from '@/components/ui/Card';
-import InputGroup from '@/components/ui/inputgroup';
-import Button from '@/components/ui/Button';
+import Card from '@/components/ui/card';
+import InputGroup from '@/components/ui/inputGroup';
+import Button from '@/components/ui/button';
 
 export default function CreateOrg() {
     const [name, setName] = useState('');
@@ -24,7 +24,6 @@ export default function CreateOrg() {
             const orgResponse = await API.post('/organizations', { name });
             const newOrg = orgResponse.data.organization;
 
-            // Update user data in local storage with new organization
             const userStr = localStorage.getItem('user');
             if (userStr) {
                 const user = JSON.parse(userStr);

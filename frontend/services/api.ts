@@ -7,8 +7,6 @@ const api = axios.create({
     }
 });
 
-
-// this will attch jwt token to every outgoing request
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -20,3 +18,4 @@ api.interceptors.request.use((config) => {
 });
 
 export default api;
+

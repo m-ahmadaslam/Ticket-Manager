@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation'
 import API from '@/services/api'
-import Button from '@/components/ui/Button'
-import CreateTicketDrawer from '@/components/CreateTicketDrawer';
-import InviteUserDrawer from '@/components/InviteUserDrawer';
-import Navbar from '@/components/Navbar';
+import Button from '@/components/ui/button'
+import CreateTicketDrawer from '@/components/createTicketDrawer';
+import InviteUserDrawer from '@/components/inviteUserDrawer';
+import Navbar from '@/components/navbar';
 
 interface Ticket {
     id: number;
@@ -55,8 +55,7 @@ export default function Dashboard() {
                     router.push('/login');
                     return;
                 }
-
-               
+      
                 const userStr = localStorage.getItem('user');
                 if (userStr) {
                     const user = JSON.parse(userStr);
@@ -99,7 +98,6 @@ export default function Dashboard() {
                         <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
                         <p className="text-gray-500">Manage your tasks and team</p>
                     </div>
-
                    
                     <div className="flex gap-3">
                         {userRole === 'admin' && (
@@ -124,8 +122,7 @@ export default function Dashboard() {
                         {error}
                     </div>
                 )}
-
-                
+         
                 <div className="max-w-6xl mx-auto grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {tickets.length === 0 ? (
                         <p className="text-gray-500 col-span-3 text-center py-10">
@@ -157,8 +154,7 @@ export default function Dashboard() {
                     )}
                 </div>
             </div>
-
-            
+     
             <CreateTicketDrawer
                 isOpen={isDrawerOpen}
                 onClose={() => setIsDrawerOpen(false)}

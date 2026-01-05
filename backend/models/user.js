@@ -1,7 +1,5 @@
 'use strict';
 
-
-//this imports the model(db tables) base class form sequalize
 const { Model } = require('sequelize');
 
 
@@ -9,28 +7,21 @@ module.exports = (sequelize, DataTypes) => {
 
   class User extends Model {
 
-    //static method belongs to class itself and associated is used to define relationship between models
-
     static associate(models) {
 
-      //relationship of user 
-
-      //one user can belong to many organizations
       User.belongsToMany(models.Organization, {
-        // through is used for the junction/joining point , stores rel. b/w 2 tables
+        
         through: models.UserOrganization,
-        foreignKey: 'userId', // this reference the id in the user table
-        as: 'organizations'   // alia used for name in relation queries.
+        foreignKey: 'userId', 
+        as: 'organizations'   
 
       });
 
-      //user can create the ticket
       User.hasMany(models.Ticket, {
         foreignKey: 'createdBy',
         as: 'createdTickets'
       });
 
-      //user can be assigned many tickets
       User.belongsToMany(models.Ticket, {
         through: models.TicketAssignment,
         foreignKey: 'userId',
@@ -38,13 +29,11 @@ module.exports = (sequelize, DataTypes) => {
       });
 
 
-      //user can have many notifications
       User.hasMany(models.Notification, {
         foreignKey: 'userId',
         as: 'notifications'
       });
 
-      //user/owner has many organizations
       User.hasMany(models.Organization, {
         foreignKey: 'ownerId',
         as: 'ownedOrganization'
@@ -56,19 +45,9 @@ module.exports = (sequelize, DataTypes) => {
         as: 'comments'
       });
 
-      // User has many Liked Comments
-      // User.belongsToMany(models.Comment, {
-      //   through: models.CommentLike,
-      //   foreignKey: 'userId',
-      //   as: 'likedComments'
-      // });
-
     }
   }
 
-
-
-  //Initialize the model, define the table structure and validations
   User.init({
     name: {
       type: DataTypes.STRING,
@@ -83,7 +62,7 @@ module.exports = (sequelize, DataTypes) => {
     email: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true, //this wil create a unique constrain in db ,reject duplicates
+      unique: true, 
       validate: {
         isEmail: true
 
@@ -101,7 +80,7 @@ module.exports = (sequelize, DataTypes) => {
 
     role: {
       type: DataTypes.ENUM,
-      values: ['admin', 'coworker'],  // ← Add this line!
+      values: ['admin', 'coworker'],  
       defaultValue: 'coworker',
       allowNull: false
     }
@@ -110,10 +89,9 @@ module.exports = (sequelize, DataTypes) => {
     sequelize,
     modelName: 'User',
     tableName: 'Users',
-    timestamps: true // auto adds 2 columns createdat and updatedat 
+    timestamps: true 
   })
 
   return User;
-
 
 };

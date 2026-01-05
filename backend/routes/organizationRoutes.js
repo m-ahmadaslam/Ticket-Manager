@@ -2,13 +2,13 @@ const express = require('express');
 const router = express.Router();
 
 const organizationController = require('../controllers/organizationController');
-const authMiddleware = require('../middleware/jwtmiddleware');
-const roleMiddleware = require('../middleware/rolemiddleware');
 
-router.post('/', authMiddleware, organizationController.createOrganization);
-router.post('/:id/invite/', authMiddleware, roleMiddleware('admin'), organizationController.inviteUser);
-router.get('/:id/members', authMiddleware, organizationController.getOrganizationMembers);
+const roleMiddleware = require('../middleware/roleMiddleware');
 
-module.exports = router;    
+router.post('/', organizationController.createOrganization);
+router.post('/:id/invite/', roleMiddleware('admin'), organizationController.inviteUser);
+router.get('/:id/members', organizationController.getOrganizationMembers);
+
+module.exports = router;
 
 

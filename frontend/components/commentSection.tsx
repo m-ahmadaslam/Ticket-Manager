@@ -43,7 +43,6 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
             setPosting(false);
         }
     };
-
    
     const handleDelete = async (commentId: number) => {
         if (!confirm('Delete this comment?')) return;
@@ -55,13 +54,11 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
             alert('Failed to delete comment');
         }
     };
-
     
     const startEdit = (comment: Comment) => {
         setEditingId(comment.id);
         setEditContent(comment.content);
     };
-
    
     const saveEdit = async (commentId: number) => {
         try {
@@ -73,7 +70,6 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
         }
     };
 
-    // Like/Unlike a comment
     const handleLike = async (commentId: number) => {
         try {
             await API.post(`/comments/${commentId}/like`);
@@ -87,7 +83,6 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
         <div className="mt-8 border-t pt-6">
             <h2 className="text-xl font-bold mb-4">Comments</h2>
 
-            {/* New Comment Input */}
             <div className="mb-6">
                 <textarea
                     className="w-full border border-gray-300 rounded p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -104,7 +99,6 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                     {posting ? 'Posting...' : 'Post Comment'}
                 </button>
             </div>
-
           
             <div className="space-y-4">
                 {comments.length === 0 ? (
@@ -124,8 +118,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                                     </p>
                                 </div>
                             </div>
-
-                            
+                       
                             {editingId === comment.id ? (
                                 <div>
                                     <textarea
@@ -152,8 +145,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                             ) : (
                                 <p className="text-gray-700 mb-3">{comment.content}</p>
                             )}
-
-                          
+                        
                             <div className="flex items-center gap-4 text-sm">
                                 <button
                                     onClick={() => handleLike(comment.id)}
@@ -161,8 +153,7 @@ export default function CommentSection({ ticketId, comments, onCommentAdded, cur
                                 >
                                     👍 {comment.likes || 0}
                                 </button>
-
-                               
+                             
                                 {comment.userId === currentUserId && editingId !== comment.id && (
                                     <>
                                         <button

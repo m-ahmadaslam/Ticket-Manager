@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import API from '@/services/api';
-import Drawer from '@/components/ui/Drawer';
-import InputGroup from '@/components/ui/inputgroup';
-import Button from '@/components/ui/Button';
+import Drawer from '@/components/ui/drawer';
+import InputGroup from '@/components/ui/inputGroup';
+import Button from '@/components/ui/button';
 
 interface CreateTicketDrawerProps {
     isOpen: boolean;
@@ -23,8 +23,6 @@ export default function CreateTicketDrawer({ isOpen, onClose, onTicketCreated }:
     });
     const [members, setMembers] = useState<any[]>([]);
     const [creating, setCreating] = useState(false);
-
-    // Fetch members when drawer opens
 
     useEffect(() => {
         if (isOpen) {
@@ -51,7 +49,6 @@ export default function CreateTicketDrawer({ isOpen, onClose, onTicketCreated }:
         e.preventDefault();
         setCreating(true);
         try {
-            // Get organizationId from localStorage
             const userStr = localStorage.getItem('user');
             if (!userStr) {
                 alert('Please login again');

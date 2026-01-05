@@ -1,20 +1,15 @@
 'use strict'
 
-
 const { Model } = require('sequelize')
-
-
 
 module.exports = (sequelize, DataTypes) => {
 
   class Organization extends Model {
 
     static associate(models) {
-
       Organization.belongsTo(models.User, {
         foreignKey: 'ownerId',
         as: 'owner'
-
       });
 
       Organization.belongsToMany(models.User, {
@@ -25,15 +20,11 @@ module.exports = (sequelize, DataTypes) => {
       });
 
       Organization.hasMany(models.Ticket, {
-
         foreignKey: 'organizationId',
         as: 'tickets'
-
       });
 
     }
-
-
   }
 
   Organization.init({
@@ -55,10 +46,8 @@ module.exports = (sequelize, DataTypes) => {
         model: 'Users',
         key: 'id'
 
-
       }
     }
-
 
   }, {
     sequelize,
@@ -69,7 +58,5 @@ module.exports = (sequelize, DataTypes) => {
   })
 
   return Organization;
-
-
-
+  
 }

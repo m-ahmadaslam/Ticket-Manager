@@ -4,11 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import API from '@/services/api';
 
-import Button from '@/components/ui/Button';
-import InputGroup from '@/components/ui/inputgroup';
-import Card from '@/components/ui/Card';
+import Button from '@/components/ui/button';
+import InputGroup from '@/components/ui/inputGroup';
+import Card from '@/components/ui/card';
 import Link from 'next/link';
-
 
 export default function Login() {
 
@@ -18,7 +17,6 @@ export default function Login() {
     const [loading, setLoading] = useState(false)
 
     const router = useRouter();
-
 
     const handleLogin = async (e: React.FormEvent) => {
 
@@ -86,6 +84,5 @@ export default function Login() {
             </Card>
         </div>
     );
-
 
 }

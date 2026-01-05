@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import API from '@/services/api';
-import Navbar from '@/components/Navbar';
-import TicketHeader from '@/components/TicketHeader';
-import TicketView from '@/components/TicketView';
-import TicketEditForm from '@/components/TicketEditForm';
-import CommentSection from '@/components/CommentSection';
+import Navbar from '@/components/navbar';
+import TicketHeader from '@/components/ticketHeader';
+import TicketView from '@/components/ticketView';
+import TicketEditForm from '@/components/ticketEditForm';
+import CommentSection from '@/components/commentSection';
 
 interface Ticket {
     id: number;
@@ -33,7 +33,6 @@ export default function TicketDetail() {
     const [currentUserId, setCurrentUserId] = useState(0);
     const [isEditing, setIsEditing] = useState(false);
 
-    // Fetch ticket data
     const fetchTicket = async () => {
         try {
             const response = await API.get(`/tickets/${ticketId}`);
@@ -43,7 +42,6 @@ export default function TicketDetail() {
         }
     };
 
-    // Fetch comments
     const fetchComments = async () => {
         try {
             const response = await API.get(`/tickets/${ticketId}/comments`);
@@ -53,7 +51,6 @@ export default function TicketDetail() {
         }
     };
 
-    // Initialize page
     useEffect(() => {
         const initPage = async () => {
             const token = localStorage.getItem('token');
@@ -77,7 +74,6 @@ export default function TicketDetail() {
         initPage();
     }, [ticketId, router]);
 
-    // Update ticket
     const handleUpdate = async (updatedTicket: Ticket) => {
         try {
             await API.put(`/tickets/${ticketId}`, updatedTicket);
@@ -89,7 +85,6 @@ export default function TicketDetail() {
         }
     };
 
-    // Delete ticket
     const handleDelete = async () => {
         if (!confirm('Delete this ticket?')) return;
 
@@ -127,7 +122,7 @@ export default function TicketDetail() {
             <Navbar />
 
             <div className="max-w-4xl mx-auto p-8">
-                {/* Back Button */}
+  
                 <button
                     onClick={() => router.push('/dashboard')}
                     className="text-blue-600 hover:text-blue-800 mb-4"
@@ -135,7 +130,6 @@ export default function TicketDetail() {
                     ← Back to Dashboard
                 </button>
 
-                {/* Ticket Card */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
                     <TicketHeader
                         ticket={ticket}
@@ -157,7 +151,6 @@ export default function TicketDetail() {
                         <TicketView ticket={ticket} />
                     )}
 
-                    {/* Comments */}
                     <CommentSection
                         ticketId={ticketId}
                         comments={comments}

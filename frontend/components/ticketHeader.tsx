@@ -1,4 +1,4 @@
-import Button from '@/components/ui/Button';
+import Button from '@/components/ui/button';
 
 interface Ticket {
     status: 'open' | 'closed' | 'in-progress';
@@ -41,8 +41,7 @@ export default function TicketHeader({
                     {ticket.priority.toUpperCase()} PRIORITY
                 </span>
             </div>
-
-            
+  
             {userRole === 'admin' && (
                 <div className="flex gap-2">
                     {!isEditing ? (

@@ -2,13 +2,14 @@
 const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-  class TicketAssignment extends Model {
+  class UserOrganization extends Model {
+    
     static associate(models) {
-      // No additional associations needed for junction table
+     
     }
   }
 
-  TicketAssignment.init({
+  UserOrganization.init({
     userId: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -17,20 +18,20 @@ module.exports = (sequelize, DataTypes) => {
         key: 'id'
       }
     },
-    ticketId: {
+    organizationId: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: 'tickets',
+        model: 'organizations',
         key: 'id'
       }
     }
   }, {
     sequelize,
-    modelName: 'TicketAssignment',
-    tableName: 'TicketAssignments',
+    modelName: 'UserOrganization',
+    tableName: 'UserOrganizations',
     timestamps: true
   });
 
-  return TicketAssignment;
+  return UserOrganization;
 };

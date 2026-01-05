@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import Button from '@/components/ui/Button';
-import InputGroup from '@/components/ui/inputgroup';
+import Button from '@/components/ui/button';
+import InputGroup from '@/components/ui/inputGroup';
 import API from '@/services/api';
 
 interface Ticket {

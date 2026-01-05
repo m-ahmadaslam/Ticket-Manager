@@ -19,11 +19,9 @@ class TicketService {
                 }
             }
         }
-
-        
+   
         const ticket = await ticketRepository.create(ticketData);
-
-        
+   
         if (assignedTo && Array.isArray(assignedTo)) {
             await ticketRepository.setAssignedUsers(ticket, assignedTo);
 
@@ -57,12 +55,10 @@ class TicketService {
             orgIds = user.organizations.map(org => org.id);
         }
 
-
         const whereCondition = {
             organizationId: { [Op.in]: orgIds }
         };
 
-        // 2. Determine Role Scope
         const includeOptions = [
             { model: User, as: 'creator', attributes: ['id', 'name'] }
         ];
